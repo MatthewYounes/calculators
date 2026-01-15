@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Calculator Suite | Matthew Younes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <a href="https://matthewyounes.github.io/links/" class="home-btn">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <div class="container">
+        <h1>Mortgage Suite</h1>
+        <p class="subtitle">Smart tools to plan your home loan.</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('affordability')">Affordability</button>
+            <button class="tab-btn" onclick="switchTab('purchase')">Purchase</button>
+            <button class="tab-btn" onclick="switchTab('refi')">Refinance</button>
+            <button class="tab-btn" onclick="switchTab('closing')">Cash to Close</button>
+        </div>
+
+        <div id="affordability" class="calc-content active">
+            <div class="glass-panel">
+                <h2>How much house can I afford?</h2>
+                <p class="explainer">
+                    Find a comfortable price range based on your current budget.
+                </p>
+
+                <div class="explainer-toggle" onclick="toggleDTI()">
+                    <i class="fas fa-info-circle"></i> How is this calculated?
+                </div>
+                <div id="dti-info" class="dti-details">
+                    <strong>Debt-to-Income (DTI) Ratio:</strong><br>
+                    Lenders look at the percentage of your gross income that goes to debt.
+                    <br><br>
+                    If you make $10,000/mo and have $4,000 in total bills, your DTI is 40%.
+                    <ul>
+                        <li><strong>Conservative (36%):</strong> A safe budget that leaves room for savings.</li>
+                        <li><strong>Max Potential (50%):</strong> The typical limit for FHA or loans with strong credit.</li>
+                    </ul>
+                </div>
+
+                <div class="input-group">
+                    <label>Gross Annual Income (Before Taxes)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="text" id="af-income" placeholder="100,000" oninput="formatCurrencyInput(this)">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Monthly Debts (Car, Cards, Loans)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="text" id="af-debts" placeholder="500" oninput="formatCurrencyInput(this)">
+                    </div>
+                    <div class="tooltip">Do not include rent or current mortgage.</div>
+                </div>
+
+                <div class="input-group">
+                    <label>Down Payment Savings</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="text" id="af-down" placeholder="20,000" oninput="formatCurrencyInput(this)">
+                    </div>
+                </div>
+
+                <button class="action-btn" onclick="calculateAffordability()">Calculate Range</button>
+                <button class="reset-btn" onclick="resetAffordability()">Reset Calculator</button>
+                
+                <div class="disclaimer-link" onclick="openModal()">View Calculator Disclaimer</div>
+
+                <div id="af-result" class="result-box hidden">
+                    <div class="result-row">
+                        <span>Conservative Price:</span>
+                        <span class="big-number" id="res-conservative">$0</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Max Qualifying Potential:</span>
+                        <span class="big-number" id="res-max">$0</span>
+                    </div>
+                    <div style="font-size: 11px; color: #888; text-align: center; margin-top: 10px; line-height: 1.4;">
+                        *Includes est. Taxes, Insurance & PMI.<br>
+                        Assumes ~7.0% Interest Rate.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="purchase" class="calc-content"><div class="glass-panel"><h2>Purchase Calculator</h2><p class="explainer">Coming Soon.</p></div></div>
+        <div id="refi" class="calc-content"><div class="glass-panel"><h2>Refinance Calculator</h2><p class="explainer">Coming Soon.</p></div></div>
+        <div id="closing" class="calc-content"><div class="glass-panel"><h2>Cash to Close</h2><p class="explainer">Coming Soon.</p></div></div>
+
+        <div id="disclaimer-modal" class="modal-overlay">
+            <div class="modal-box">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <div class="modal-title">Important Disclaimer</div>
+                <div class="modal-text">
+                    <p>This calculator is intended for educational and illustrative purposes only. The results are estimates based on general market assumptions and the information you provided.</p>
+                    <p><strong>This is NOT a loan approval, pre-qualification, or commitment to lend.</strong></p>
+                    <p>Actual affordability and qualification depend on a full review of your credit profile, employment history, assets, and current market interest rates. Taxes and insurance costs vary significantly by property and location.</p>
+                    <p>Please contact Matthew Younes for an accurate, personalized analysis.</p>
+                </div>
+                <button class="action-btn" onclick="closeModal()">I Understand</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="brand-name">By Matthew Younes | NMLS #2751438</div>
+            <div class="brand-details">
+                Employed by Consumer Trust Mortgage | NMLS #185144<br>
+                Equal Housing Opportunity.
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
