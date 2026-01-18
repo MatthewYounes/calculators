@@ -66,32 +66,36 @@ h1 {
 /* === NAVIGATION TABS === */
 .tabs {
     display: flex;
-    justify-content: space-between;
-    gap: 5px;
+    gap: 10px;
     margin-bottom: 20px;
-    overflow-x: auto; 
-    padding-bottom: 5px;
+    /* Fix: Allow wrapping so they stack 2x2 on mobile */
+    flex-wrap: wrap; 
+    justify-content: center; 
 }
 
 .tab-btn {
     background: rgba(255, 255, 255, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.6);
-    padding: 10px 15px;
-    border-radius: 8px;
+    padding: 12px;
+    border-radius: 12px;
     cursor: pointer;
     font-size: 13px;
     font-weight: 700;
     color: #5e6e61;
-    flex-grow: 1;
-    white-space: nowrap;
-    transition: all 0.3s;
+    /* Fix: Make them fill space evenly */
+    flex: 1 1 40%; 
+    text-align: center;
+    transition: all 0.2s ease-in-out;
 }
 
 .tab-btn.active {
-    background: #728575; /* THEME GREEN */
+    background: #728575; /* Theme Green */
     color: white;
-    box-shadow: 0 4px 10px rgba(114, 133, 117, 0.3);
-    border-color: #728575;
+    /* Fix: Remove border on active state to kill the "solid line" look */
+    border: 1px solid #728575; 
+    /* Fix: Softer shadow so it lifts up gently */
+    box-shadow: 0 5px 15px rgba(114, 133, 117, 0.4);
+    transform: translateY(-2px);
 }
 
 /* === CALCULATOR PANEL === */
